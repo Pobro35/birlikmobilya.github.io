@@ -1,974 +1,356 @@
 <!DOCTYPE html>
-<html lang="tr" class="scroll-smooth">
+<html lang="tr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Birlik Mobilya | Özel Tasarım Mobilya, Mutfak & Anahtar Teslim Tadilat</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            serif: ['"Cormorant Garamond"', 'serif'],
-          },
-          colors: {
-            wood: {
-              50: '#fbf8f3',
-              100: '#f5efe4',
-              200: '#e8dcc6',
-              300: '#d7c19e',
-              400: '#c4a273',
-              500: '#b38852',
-              600: '#9a6f40',
-              700: '#7d5734',
-              800: '#66472e',
-              900: '#543b28',
-            },
-            charcoal: {
-              800: '#232220',
-              900: '#181715',
-              950: '#100f0e',
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zamanın Tanığı | Tarih ve Kültür Portalı</title>
+    <!-- Google Fonts: Tarih temasına uygun şık serif ve modern sans-serif fontlar -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #f9f7f2;       /* Parşömen tonu arka plan */
+            --bg-card: #ffffff;
+            --primary: #1e293b;       /* Koyu antrasit/lacivert */
+            --accent: #b45309;        /* Antik kehribar / altın vurgu */
+            --accent-hover: #92400e;
+            --text-dark: #1f2937;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Üst Header ve Logo Alanı */
+        header {
+            background-color: var(--primary);
+            color: #fff;
+            border-bottom: 3px solid var(--accent);
+        }
+
+        .top-bar {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.2rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            color: #fff;
+        }
+
+        .brand-text h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.6rem;
+            letter-spacing: 1.5px;
+            line-height: 1.1;
+        }
+
+        .brand-text span {
+            font-size: 0.78rem;
+            color: #cbd5e1;
+            letter-spacing: 0.5px;
+        }
+
+        /* Mobil Menü Butonu */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: 1px solid rgba(255,255,255,0.3);
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        /* Navigasyon Sekmeleri */
+        nav {
+            background-color: #0f172a;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2px;
+        }
+
+        .nav-links li a {
+            display: block;
+            padding: 0.85rem 0.95rem;
+            color: #e2e8f0;
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 500;
+            transition: all 0.25s ease;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-links li a:hover,
+        .nav-links li a.active {
+            color: #fbbf24;
+            border-bottom: 2px solid #fbbf24;
+            background-color: rgba(255,255,255,0.04);
+        }
+
+        /* YouTube Sekmesi Özel Vurgusu */
+        .nav-links li a.yt-link {
+            color: #fca5a5;
+        }
+        .nav-links li a.yt-link:hover {
+            color: #f87171;
+            border-bottom-color: #f87171;
+        }
+
+        /* Karşılama (Hero) Alanı */
+        .hero {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            color: #fff;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        .hero h2 {
+            font-family: 'Lora', serif;
+            font-size: 2.1rem;
+            margin-bottom: 0.8rem;
+            color: #fef3c7;
+        }
+
+        .hero p {
+            max-width: 680px;
+            margin: 0 auto 1.5rem auto;
+            color: #e2e8f0;
+            font-size: 1.05rem;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--accent);
+            color: #fff;
+            padding: 0.75rem 1.6rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+        }
+
+        /* Ana İçerik ve Kategori Kartları */
+        .container {
+            max-width: 1200px;
+            margin: 2.5rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .section-title {
+            font-family: 'Lora', serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1.2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.5rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+        }
+
+        .card-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--accent);
+            background-color: #fef3c7;
+            padding: 3px 10px;
+            border-radius: 4px;
+            margin-bottom: 0.8rem;
+        }
+
+        .card h3 {
+            font-family: 'Lora', serif;
+            font-size: 1.2rem;
+            margin-bottom: 0.6rem;
+            color: var(--primary);
+        }
+
+        .card p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .card a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Alt Bilgi (Footer) */
+        footer {
+            background-color: var(--primary);
+            color: #cbd5e1;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 4rem;
+            font-size: 0.9rem;
+        }
+
+        /* Mobil ve Tablet Uyumluluğu */
+        @media (max-width: 960px) {
+            .menu-toggle {
+                display: block;
             }
-          }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                padding: 0.5rem 0;
+            }
+            .nav-links.show {
+                display: flex;
+            }
+            .nav-links li a {
+                border-bottom: 1px solid rgba(255,255,255,0.05);
+            }
         }
-      }
-    }
-  </script>
-  <style>
-    .hero-overlay {
-      background: linear-gradient(105deg, rgba(16, 15, 14, 0.90) 0%, rgba(24, 23, 21, 0.72) 52%, rgba(24, 23, 21, 0.35) 100%);
-    }
-    .dropdown-menu {
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(8px);
-      transition: all 0.22s ease;
-    }
-    .group:hover .dropdown-menu {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0);
-    }
-  </style>
+    </style>
 </head>
-<body class="bg-wood-50 text-charcoal-900 antialiased selection:bg-wood-500 selection:text-white">
+<body>
 
-  <!-- ÜST BİLGİ ÇUBUĞU -->
-  <div class="bg-charcoal-950 text-wood-200 text-xs py-2 px-4 border-b border-white/10">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-4">
-        <span class="flex items-center gap-1.5">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          Ücretsiz Keşif & 3D Mimari Projelendirme
-        </span>
-        <span class="hidden sm:inline text-white/30">|</span>
-        <span class="hidden sm:inline">1. Sınıf Malzeme & Uzman Montaj Ekibi</span>
-      </div>
-      <div class="flex items-center gap-4">
-        <a href="#whatsapp-teklif" class="hover:text-wood-400 transition font-medium">Hızlı Fiyat Teklifi Al &rarr;</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- ANA NAVİGASYON -->
-  <header class="sticky top-0 z-40 bg-charcoal-900/95 backdrop-blur-md text-white border-b border-white/10 shadow-lg">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20">
-        <!-- LOGO -->
-        <a href="#anasayfa" class="flex items-center gap-3 group">
-          <img
-            src="gorseller/logo.png"
-            alt="Birlik Mobilya Logo"
-            class="h-12 sm:h-14 w-auto object-contain bg-white/95 px-2.5 py-1.5 rounded-lg shadow-md"
-          />
-        </a>
-
-        <!-- MASAÜSTÜ MENÜ -->
-        <nav class="hidden lg:flex items-center gap-8 text-sm font-medium">
-          <a href="#anasayfa" class="text-white hover:text-wood-400 transition py-2">Anasayfa</a>
-
-          <!-- HİZMETLERİMİZ DROPDOWN -->
-          <div class="relative group">
-            <a href="#hizmetlerimiz" class="flex items-center gap-1.5 text-white hover:text-wood-400 transition py-6">
-              <span>Hizmetlerimiz</span>
-              <svg class="w-4 h-4 text-wood-400 transition-transform group-hover:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-              </svg>
-            </a>
-            <div class="dropdown-menu absolute left-0 top-full w-72 bg-charcoal-900 border border-white/15 rounded-xl shadow-2xl p-2 grid grid-cols-1 gap-0.5">
-              <a href="#hizmetlerimiz" onclick="selectServiceFilter('mutfak')" class="flex items-center justify-between px-3.5 py-2.5 rounded-lg text-wood-100 hover:bg-wood-600/25 hover:text-wood-300 transition">
-                <span>Mutfak Tadilatı</span>
-                <span class="text-xs text-wood-400">&rarr;</span>
-              </a>
-              <a href="#hizmetlerimiz" onclick="selectServiceFilter('banyo')" class="flex items-center justify-between px-3.5 py-2.5 rounded-lg text-wood-100 hover:bg-wood-600/25 hover:text-wood-300 transition">
-                <span>Banyo Tadilatı</span>
-                <span class="text-xs text-wood-400">&rarr;</span>
-              </a>
-              <a href="#hizmetlerimiz" onclick="selectServiceFilter('lavabo')" class="flex items-center justify-between px-3.5 py-2.5 rounded-lg text-wood-100 hover:bg-wood-600/25 hover:text-wood-300 transition">
-                <span>Lavabo Dolabı</span>
-                <span class="text-xs text-wood-400">&rarr;</span>
-              </a>
-              <a href="#hizmetlerimiz" onclick="selectServiceFilter('tv')" class="flex items-center justify-between px-3.5 py-2.5 rounded-lg text-wood-100 hover:bg-wood-600/25 hover:text-wood-300 transition">
-                <span>TV Ünitesi</span>
-                <span class="text-xs text-wood-400">&rarr;</span>
-              </a>
-              <a href="#hizmetlerimiz" onclick="selectServiceFilter('kahve')" class="flex items-center justify-between px-3.5 py-2.5 rounded-lg text-wood-100 hover:bg-wood-600/25 hover:text-wood-300 transition">
-                <span>Kahve Köşesi</span>
-                <span class="text-xs text-wood-400">&rarr;</span>
-              </a>
-              <a href="#hizmetlerimiz" onclick="selectServiceFilter('antre')" class="flex items-center justify-between px-3.5 py-2.5 rounded-lg text-wood-100 hover:bg-wood-600/25 hover:text-wood-300 transition">
-                <span>Antre Dizayn</span>
-                <span class="text-xs text-wood-400">&rarr;</span>
-              </a>
-              <a href="#hizmetlerimiz" onclick="selectServiceFilter('yatak')" class="flex items-center justify-between px-3.5 py-2.5 rounded-lg text-wood-100 hover:bg-wood-600/25 hover:text-wood-300 transition">
-                <span>Yatak Odası Dizayn</span>
-                <span class="text-xs text-wood-400">&rarr;</span>
-              </a>
-              <a href="#hizmetlerimiz" onclick="selectServiceFilter('anahtar')" class="flex items-center justify-between px-3.5 py-2.5 rounded-lg text-wood-100 hover:bg-wood-600/25 hover:text-wood-300 transition">
-                <span>Anahtar Teslim Daire</span>
-                <span class="text-xs text-wood-400">&rarr;</span>
-              </a>
-              <a href="#hizmetlerimiz" onclick="selectServiceFilter('ofis')" class="flex items-center justify-between px-3.5 py-2.5 rounded-lg text-wood-100 hover:bg-wood-600/25 hover:text-wood-300 transition">
-                <span>Modern Ofis Tasarımı</span>
-                <span class="text-xs text-wood-400">&rarr;</span>
-              </a>
-            </div>
-          </div>
-
-          <a href="#referanslarimiz" class="text-white hover:text-wood-400 transition py-2">Referanslarımız</a>
-          <a href="#hakkimizda" class="text-white hover:text-wood-400 transition py-2">Hakkımızda</a>
-        </nav>
-
-        <!-- SAĞ BUTON & MOBİL MENÜ TETİKLEYİCİ -->
-        <div class="flex items-center gap-3">
-          <a href="#whatsapp-teklif" class="hidden sm:inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold px-4 py-2.5 rounded-lg shadow-md transition">
-            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
-            <span>WhatsApp Teklif Al</span>
-          </a>
-          <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg text-wood-200 hover:bg-white/10" aria-label="Menüyü Aç">
-            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- MOBİL MENÜ -->
-    <div id="mobileMenu" class="hidden lg:hidden bg-charcoal-950 border-t border-white/10 px-4 pt-3 pb-6 space-y-2">
-      <a href="#anasayfa" onclick="closeMobileMenu()" class="block py-2 text-white font-medium">Anasayfa</a>
-      <div class="py-1">
-        <div class="text-xs uppercase tracking-wider text-wood-400 font-semibold mb-2">Hizmetlerimiz</div>
-        <div class="grid grid-cols-2 gap-1.5 pl-2 text-sm text-wood-100">
-          <a href="#hizmetlerimiz" onclick="selectServiceFilter('mutfak'); closeMobileMenu()" class="py-1.5 hover:text-wood-400">Mutfak Tadilatı</a>
-          <a href="#hizmetlerimiz" onclick="selectServiceFilter('banyo'); closeMobileMenu()" class="py-1.5 hover:text-wood-400">Banyo Tadilatı</a>
-          <a href="#hizmetlerimiz" onclick="selectServiceFilter('lavabo'); closeMobileMenu()" class="py-1.5 hover:text-wood-400">Lavabo Dolabı</a>
-          <a href="#hizmetlerimiz" onclick="selectServiceFilter('tv'); closeMobileMenu()" class="py-1.5 hover:text-wood-400">TV Ünitesi</a>
-          <a href="#hizmetlerimiz" onclick="selectServiceFilter('kahve'); closeMobileMenu()" class="py-1.5 hover:text-wood-400">Kahve Köşesi</a>
-          <a href="#hizmetlerimiz" onclick="selectServiceFilter('antre'); closeMobileMenu()" class="py-1.5 hover:text-wood-400">Antre Dizayn</a>
-          <a href="#hizmetlerimiz" onclick="selectServiceFilter('yatak'); closeMobileMenu()" class="py-1.5 hover:text-wood-400">Yatak Odası Dizayn</a>
-          <a href="#hizmetlerimiz" onclick="selectServiceFilter('anahtar'); closeMobileMenu()" class="py-1.5 hover:text-wood-400">Anahtar Teslim Daire</a>
-          <a href="#hizmetlerimiz" onclick="selectServiceFilter('ofis'); closeMobileMenu()" class="py-1.5 hover:text-wood-400 col-span-2">Modern Ofis Tasarımı</a>
-        </div>
-      </div>
-      <a href="#referanslarimiz" onclick="closeMobileMenu()" class="block py-2 text-white font-medium">Referanslarımız</a>
-      <a href="#hakkimizda" onclick="closeMobileMenu()" class="block py-2 text-white font-medium">Hakkımızda</a>
-      <a href="#whatsapp-teklif" onclick="closeMobileMenu()" class="mt-3 block text-center bg-emerald-600 text-white font-semibold py-2.5 rounded-lg">WhatsApp Üzerinden Teklif Al</a>
-    </div>
-  </header>
-
-  <!-- ANA EKRAN (HERO) -->
-  <section id="anasayfa" class="relative min-h-[86vh] flex items-center overflow-hidden bg-charcoal-950">
-    <img
-      src="gorseller/anahtar-teslim-1.jpg"
-      alt="Birlik Mobilya Anahtar Teslim ve Özel Üretim Uygulama"
-      class="absolute inset-0 w-full h-full object-cover object-center scale-105"
-    />
-    <div class="hero-overlay absolute inset-0"></div>
-
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
-      <div class="max-w-2xl text-white">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-wood-500/20 border border-wood-400/40 text-wood-200 text-xs font-medium tracking-wider uppercase mb-6">
-          <span>Çekirdekten Yetişme Ustalık</span>
-          <span>•</span>
-          <span>Modern İç Mimari</span>
-        </div>
-        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-white">
-          Yaşam Alanlarınıza <span class="text-wood-400 italic">Estetik</span> ve <span class="text-wood-400 italic">Ömürlük</span> Dokunuşlar
-        </h1>
-        <p class="mt-6 text-base sm:text-lg text-wood-100/90 leading-relaxed">
-          Mutfak ve banyo tadilatından anahtar teslim daire projelerine kadar; 3D mimari çizim, 1. sınıf malzeme ve alanında uzman usta kadromuzla hayalinizdeki mekanları gerçeğe dönüştürüyoruz.
-        </p>
-
-        <div class="mt-9 flex flex-wrap items-center gap-4">
-          <a href="#whatsapp-teklif" class="inline-flex items-center gap-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-6 py-3.5 rounded-xl shadow-lg shadow-emerald-950/50 transition">
-            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
-            <span>WhatsApp Üzerinden Teklif Alın</span>
-          </a>
-          <a href="#referanslarimiz" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white border border-white/20 font-medium px-6 py-3.5 rounded-xl transition">
-            <span>Tamamlanan Projeler</span>
-            <span>&rarr;</span>
-          </a>
-        </div>
-
-        <!-- ÖZET GÜVEN GÖSTERGELERİ -->
-        <div class="mt-12 pt-8 border-t border-white/15 grid grid-cols-3 gap-6 max-w-lg">
-          <div>
-            <div class="font-serif text-3xl font-bold text-wood-400">4 Adım</div>
-            <div class="text-xs text-wood-200 mt-1">Planlı & Şeffaf Süreç</div>
-          </div>
-          <div>
-            <div class="font-serif text-3xl font-bold text-wood-400">3D Çizim</div>
-            <div class="text-xs text-wood-200 mt-1">Uygulama Öncesi Sunum</div>
-          </div>
-          <div>
-            <div class="font-serif text-3xl font-bold text-wood-400">Tam Kadro</div>
-            <div class="text-xs text-wood-200 mt-1">Tezgah, Fayans & Tesisat</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ÇALIŞMA SÜRECİMİZ (4 AŞAMA) -->
-  <section id="surec" class="py-20 bg-white border-b border-wood-200/70">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto">
-        <span class="text-xs font-bold tracking-[0.2em] uppercase text-wood-600">Adım Adım Kusursuz Teslimat</span>
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal-900 mt-2">Çalışma Sürecimiz</h2>
-        <p class="text-charcoal-800/75 mt-3 text-sm sm:text-base">
-          İlk ölçümden son vidanın sıkılmasına kadar her aşamayı planlı, sürprizsiz ve söz verdiğimiz tarihte tamamlıyoruz.
-        </p>
-      </div>
-
-      <div class="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <!-- AŞAMA 1 -->
-        <div class="relative bg-wood-50 rounded-2xl p-7 border border-wood-200/80 hover:border-wood-500 transition group">
-          <div class="flex items-center justify-between mb-6">
-            <div class="w-12 h-12 rounded-xl bg-charcoal-900 text-wood-400 flex items-center justify-center font-serif text-2xl font-bold group-hover:bg-wood-600 group-hover:text-white transition">
-              01
-            </div>
-            <span class="text-xs font-semibold uppercase tracking-wider text-wood-700 bg-wood-200/60 px-2.5 py-1 rounded-md">Başlangıç</span>
-          </div>
-          <h3 class="text-lg font-bold text-charcoal-900">Ücretsiz Keşif</h3>
-          <p class="mt-2.5 text-sm text-charcoal-800/80 leading-relaxed">
-            Mekanınıza gelerek hassas ölçü alıyor, tesisat altyapısını inceliyor ve ihtiyaçlarınızı yerinde dinliyoruz.
-          </p>
-        </div>
-
-        <!-- AŞAMA 2 -->
-        <div class="relative bg-wood-50 rounded-2xl p-7 border border-wood-200/80 hover:border-wood-500 transition group">
-          <div class="flex items-center justify-between mb-6">
-            <div class="w-12 h-12 rounded-xl bg-charcoal-900 text-wood-400 flex items-center justify-center font-serif text-2xl font-bold group-hover:bg-wood-600 group-hover:text-white transition">
-              02
-            </div>
-            <span class="text-xs font-semibold uppercase tracking-wider text-wood-700 bg-wood-200/60 px-2.5 py-1 rounded-md">Tasarım</span>
-          </div>
-          <h3 class="text-lg font-bold text-charcoal-900">3D Mimari Çizim ve Modern Tasarım</h3>
-          <p class="mt-2.5 text-sm text-charcoal-800/80 leading-relaxed">
-            Üretim başlamadan önce mekanınızın bitmiş halini üç boyutlu mimari çizimlerle sunuyor, ergonomik ve modern yerleşimi netleştiriyoruz.
-          </p>
-        </div>
-
-        <!-- AŞAMA 3 -->
-        <div class="relative bg-wood-50 rounded-2xl p-7 border border-wood-200/80 hover:border-wood-500 transition group">
-          <div class="flex items-center justify-between mb-6">
-            <div class="w-12 h-12 rounded-xl bg-charcoal-900 text-wood-400 flex items-center justify-center font-serif text-2xl font-bold group-hover:bg-wood-600 group-hover:text-white transition">
-              03
-            </div>
-            <span class="text-xs font-semibold uppercase tracking-wider text-wood-700 bg-wood-200/60 px-2.5 py-1 rounded-md">Kalite</span>
-          </div>
-          <h3 class="text-lg font-bold text-charcoal-900">Malzeme Seçimi</h3>
-          <p class="mt-2.5 text-sm text-charcoal-800/80 leading-relaxed">
-            Gövde, kapak, tezgah ve frenli hırdavat sistemlerini kartelalar üzerinden birlikte seçiyoruz.
-          </p>
-        </div>
-
-        <!-- AŞAMA 4 -->
-        <div class="relative bg-wood-50 rounded-2xl p-7 border border-wood-200/80 hover:border-wood-500 transition group">
-          <div class="flex items-center justify-between mb-6">
-            <div class="w-12 h-12 rounded-xl bg-charcoal-900 text-wood-400 flex items-center justify-center font-serif text-2xl font-bold group-hover:bg-wood-600 group-hover:text-white transition">
-              04
-            </div>
-            <span class="text-xs font-semibold uppercase tracking-wider text-wood-700 bg-wood-200/60 px-2.5 py-1 rounded-md">Teslimat</span>
-          </div>
-          <h3 class="text-lg font-bold text-charcoal-900">Fiyat Teklifi ve Montaj Planlama Tarihi</h3>
-          <p class="mt-2.5 text-sm text-charcoal-800/80 leading-relaxed">
-            Şeffaf fiyat teklifimizi onayınıza sunuyor, kesin üretim ve montaj teslim tarihini planlayarak uygulamaya geçiyoruz.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- HİZMETLERİMİZ (9 KATEGORİ + TAMAMLANMIŞ PROJE GÖRSELLERİ) -->
-  <section id="hizmetlerimiz" class="py-20 bg-wood-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-        <div>
-          <span class="text-xs font-bold tracking-[0.2em] uppercase text-wood-600">Uygulama Alanlarımız</span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal-900 mt-2">Hizmetlerimiz</h2>
-          <p class="text-charcoal-800/75 mt-2 max-w-2xl text-sm sm:text-base">
-            Her bir uzmanlık alanımızda daha önce tamamladığımız gerçek uygulamaları inceleyebilir, projeniz için doğrudan teklif oluşturabilirsiniz.
-          </p>
-        </div>
-      </div>
-
-      <!-- HİZMET KATEGORİ FİLTRE BUTONLARI -->
-      <div id="serviceTabs" class="mt-8 flex flex-wrap gap-2">
-        <button onclick="selectServiceFilter('all')" data-filter="all" class="service-tab active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-charcoal-900 text-white transition">
-          Tümü (9 Hizmet)
-        </button>
-        <button onclick="selectServiceFilter('mutfak')" data-filter="mutfak" class="service-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-charcoal-800 border border-wood-200 hover:border-wood-500 transition">
-          Mutfak Tadilatı
-        </button>
-        <button onclick="selectServiceFilter('banyo')" data-filter="banyo" class="service-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-charcoal-800 border border-wood-200 hover:border-wood-500 transition">
-          Banyo Tadilatı
-        </button>
-        <button onclick="selectServiceFilter('lavabo')" data-filter="lavabo" class="service-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-charcoal-800 border border-wood-200 hover:border-wood-500 transition">
-          Lavabo Dolabı
-        </button>
-        <button onclick="selectServiceFilter('tv')" data-filter="tv" class="service-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-charcoal-800 border border-wood-200 hover:border-wood-500 transition">
-          TV Ünitesi
-        </button>
-        <button onclick="selectServiceFilter('kahve')" data-filter="kahve" class="service-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-charcoal-800 border border-wood-200 hover:border-wood-500 transition">
-          Kahve Köşesi
-        </button>
-        <button onclick="selectServiceFilter('antre')" data-filter="antre" class="service-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-charcoal-800 border border-wood-200 hover:border-wood-500 transition">
-          Antre Dizayn
-        </button>
-        <button onclick="selectServiceFilter('yatak')" data-filter="yatak" class="service-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-charcoal-800 border border-wood-200 hover:border-wood-500 transition">
-          Yatak Odası Dizayn
-        </button>
-        <button onclick="selectServiceFilter('anahtar')" data-filter="anahtar" class="service-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-charcoal-800 border border-wood-200 hover:border-wood-500 transition">
-          Anahtar Teslim Daire
-        </button>
-        <button onclick="selectServiceFilter('ofis')" data-filter="ofis" class="service-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-charcoal-800 border border-wood-200 hover:border-wood-500 transition">
-          Modern Ofis Tasarımı
-        </button>
-      </div>
-
-      <!-- HİZMET KARTLARI GRİDİ -->
-      <div id="servicesGrid" class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-        <!-- JS ile doldurulacak -->
-      </div>
-    </div>
-  </section>
-
-  <!-- REFERANSLARIMIZ (AYRINTILI PROJE FOTOĞRAFLARI GALERİSİ) -->
-  <section id="referanslarimiz" class="py-20 bg-charcoal-900 text-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-        <div>
-          <span class="text-xs font-bold tracking-[0.2em] uppercase text-wood-400">Tamamlanan Uygulamalarımız</span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2">Referanslarımız</h2>
-          <p class="text-wood-200/80 mt-2 max-w-2xl text-sm sm:text-base">
-            Teslim ettiğimiz projelerin detay fotoğraflarını, kullanılan malzeme bilgilerini ve uygulama kapsamını yakından inceleyin.
-          </p>
-        </div>
-        <div class="text-xs text-wood-300 bg-white/5 border border-white/10 px-4 py-2.5 rounded-xl">
-          Fotoğraflara tıklayarak proje detaylarını ve çoklu görselleri büyütebilirsiniz.
-        </div>
-      </div>
-
-      <div id="referencesGrid" class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8">
-        <!-- JS ile doldurulacak -->
-      </div>
-    </div>
-  </section>
-
-  <!-- HAKKIMIZDA -->
-  <section id="hakkimizda" class="py-20 bg-white border-b border-wood-200/70">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        <!-- SOL GÖRSEL KOLONU -->
-        <div class="lg:col-span-5 relative">
-          <div class="rounded-2xl overflow-hidden shadow-2xl border border-wood-200">
-            <img
-              src="gorseller/mutfak-1.jpg"
-              alt="Birlik Mobilya Özel Üretim ve Montaj Çalışması"
-              class="w-full h-[460px] object-cover"
-            />
-          </div>
-          <!-- ROZET KARTI -->
-          <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:-right-6 bg-charcoal-900 text-white p-6 rounded-2xl shadow-xl border border-wood-500/30 max-w-xs">
-            <div class="text-wood-400 font-serif text-2xl font-bold">Resmi Belgeli & Yetkin</div>
-            <p class="text-xs text-wood-200 mt-1.5 leading-relaxed">
-              Mobilya Meslek Lisesi Mezunu • Mesleki Yeterlilik Belgeli • İş Yeri Açma Belgeli
-            </p>
-          </div>
-        </div>
-
-        <!-- SAĞ METİN KOLONU -->
-        <div class="lg:col-span-7">
-          <span class="text-xs font-bold tracking-[0.2em] uppercase text-wood-600">Hikayemiz & Uzman Kadromuz</span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal-900 mt-2">
-            Meslek Lisesinden Gelen Çekirdek Eğitim, Tutkuyla Şekillenen Modern Projeler
-          </h2>
-
-          <div class="mt-6 space-y-4 text-charcoal-800/85 text-sm sm:text-base leading-relaxed">
-            <p>
-              <strong>Birlik Mobilya</strong> olarak temellerimizi, lise öğrenimimizi <strong>Mobilya bölümü üzerine meslek lisesinde</strong> tamamlayarak attık. Eğitim sürecimizin ardından staj ve <strong>mesleki yeterlilik belgelerimizi</strong> alarak mesleki donanımımızı pekiştirdik ve resmi <strong>iş yeri açma belgemiz</strong> ile kendi atölyemizde hizmet vermeye başladık.
-            </p>
-            <p>
-              Mesleğe başladığımız ilk günden itibaren işimizi büyük bir tutkuyla benimsedik. Geleneksel marangozluk disiplinini korurken zamanın ve iç mimarinin dönüşümlerine hızla adapte olarak; modern tasarımlar ve <strong>üst düzey müşteri memnuniyeti</strong> ilkesiyle sayısız projeyi başarıyla tamamladık.
-            </p>
-            <p>
-              Üstlendiğimiz tüm tadilat ve dekorasyon projelerinde tek başımıza değil; alanında yetkin <strong>mutfak tezgah ustası, fayans ustası, elektrik tesisatçısı ve su tesisatçısından</strong> oluşan uzman bir ekip kadrosu ile koordineli şekilde çalışıyoruz. Her projede <strong>1. sınıf kaliteli malzemeler</strong> kullanarak estetik olduğu kadar uzun yıllar dayanıklı mobilyalar tasarlıyoruz.
-            </p>
-          </div>
-
-          <!-- UZMAN EKİP & BELGE KUTULARI -->
-          <div class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-            <div class="bg-wood-50 border border-wood-200 rounded-xl p-3.5">
-              <div class="text-xs font-bold text-wood-700 uppercase">Eğitim & Belge</div>
-              <div class="text-sm font-semibold text-charcoal-900 mt-1">Meslek Lisesi & Ustalık</div>
-            </div>
-            <div class="bg-wood-50 border border-wood-200 rounded-xl p-3.5">
-              <div class="text-xs font-bold text-wood-700 uppercase">Yüzey & Taş</div>
-              <div class="text-sm font-semibold text-charcoal-900 mt-1">Tezgah & Fayans Ustası</div>
-            </div>
-            <div class="bg-wood-50 border border-wood-200 rounded-xl p-3.5">
-              <div class="text-xs font-bold text-wood-700 uppercase">Altyapı</div>
-              <div class="text-sm font-semibold text-charcoal-900 mt-1">Elektrik & Su Tesisatçısı</div>
-            </div>
-            <div class="bg-wood-50 border border-wood-200 rounded-xl p-3.5">
-              <div class="text-xs font-bold text-wood-700 uppercase">Garanti</div>
-              <div class="text-sm font-semibold text-charcoal-900 mt-1">Uzun Ömürlü Malzeme</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- WHATSAPP ÜZERİNDEN TEKLİF ALIN ŞABLONU -->
-  <section id="whatsapp-teklif" class="py-20 bg-wood-100/70">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="bg-charcoal-900 rounded-3xl overflow-hidden shadow-2xl border border-wood-500/20 grid grid-cols-1 lg:grid-cols-12">
-        <!-- SOL BİLGİ -->
-        <div class="lg:col-span-5 p-8 sm:p-10 bg-gradient-to-br from-charcoal-900 to-charcoal-950 text-white flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10">
-          <div>
-            <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-3 py-1 rounded-full">
-              Hızlı İletişim Şablonu
-            </span>
-            <h2 class="font-serif text-3xl font-bold mt-4">WhatsApp Üzerinden Teklif Alın</h2>
-            <p class="text-sm text-wood-200/80 mt-3 leading-relaxed">
-              Yandaki bilgileri seçtiğinizde size özel teklif mesajı otomatik hazırlanır. Tek tıkla WhatsApp üzerinden (<strong>+90 535 847 93 92</strong>) bize göndererek ücretsiz keşif ve fiyat teklifi talep edebilirsiniz.
-            </p>
-          </div>
-
-          <div class="mt-8 space-y-3 text-xs text-wood-200">
-            <div class="flex items-center gap-2.5">
-              <span class="w-5 h-5 rounded-full bg-wood-500/20 text-wood-400 flex items-center justify-center font-bold">✓</span>
-              <span>Aynı gün içinde geri dönüş ve keşif randevusu</span>
-            </div>
-            <div class="flex items-center gap-2.5">
-              <span class="w-5 h-5 rounded-full bg-wood-500/20 text-wood-400 flex items-center justify-center font-bold">✓</span>
-              <span>İsterseniz mevcut alanınızın fotoğrafını WhatsApp üzerinden paylaşabilirsiniz</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- SAĞ İNTERAKTİF ŞABLON FORMU -->
-        <div class="lg:col-span-7 p-8 sm:p-10 bg-white">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-charcoal-800 mb-1.5">Adınız Soyadınız</label>
-              <input id="waName" type="text" placeholder="Örn: Ahmet Yılmaz" oninput="updateWhatsAppPreview()" class="w-full px-3.5 py-2.5 rounded-xl border border-wood-200 bg-wood-50/50 text-sm focus:outline-none focus:border-wood-600" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-charcoal-800 mb-1.5">İlçe / Mahalle</label>
-              <input id="waLocation" type="text" placeholder="Örn: Turgutlu / Merkez" oninput="updateWhatsAppPreview()" class="w-full px-3.5 py-2.5 rounded-xl border border-wood-200 bg-wood-50/50 text-sm focus:outline-none focus:border-wood-600" />
-            </div>
-            <div class="sm:col-span-2">
-              <label class="block text-xs font-bold uppercase tracking-wider text-charcoal-800 mb-1.5">İlgilendiğiniz Hizmet</label>
-              <select id="waService" onchange="updateWhatsAppPreview()" class="w-full px-3.5 py-2.5 rounded-xl border border-wood-200 bg-wood-50/50 text-sm focus:outline-none focus:border-wood-600">
-                <option value="Mutfak Tadilatı">Mutfak Tadilatı</option>
-                <option value="Banyo Tadilatı">Banyo Tadilatı</option>
-                <option value="Lavabo Dolabı">Lavabo Dolabı</option>
-                <option value="TV Ünitesi">TV Ünitesi</option>
-                <option value="Kahve Köşesi">Kahve Köşesi</option>
-                <option value="Antre Dizayn">Antre Dizayn</option>
-                <option value="Yatak Odası Dizayn">Yatak Odası Dizayn</option>
-                <option value="Anahtar Teslim Daire">Anahtar Teslim Daire</option>
-                <option value="Modern Ofis Tasarımı">Modern Ofis Tasarımı</option>
-              </select>
-            </div>
-            <div class="sm:col-span-2">
-              <label class="block text-xs font-bold uppercase tracking-wider text-charcoal-800 mb-1.5">Proje Notunuz / Tahmini Ölçü (İsteğe Bağlı)</label>
-              <input id="waNote" type="text" placeholder="Örn: 4 metre L mutfak, tezgah ve fayans dahil yenileme düşünüyoruz." oninput="updateWhatsAppPreview()" class="w-full px-3.5 py-2.5 rounded-xl border border-wood-200 bg-wood-50/50 text-sm focus:outline-none focus:border-wood-600" />
-            </div>
-          </div>
-
-          <!-- CANLI WHATSAPP MESAJ ÖNİZLEMESİ -->
-          <div class="mt-5">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-wood-700 mb-1.5">Hazırlanan WhatsApp Mesaj Şablonu:</div>
-            <div id="waPreviewBox" class="p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-200 text-xs text-charcoal-900 whitespace-pre-line leading-relaxed font-medium"></div>
-          </div>
-
-          <div class="mt-6 flex flex-col sm:flex-row gap-3">
-            <button onclick="sendWhatsAppQuote()" class="flex-1 inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg transition">
-              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
-              <span>WhatsApp ile Gönder</span>
-            </button>
-            <button onclick="copyWhatsAppTemplate()" class="px-5 py-3.5 rounded-xl border border-wood-300 hover:bg-wood-50 text-charcoal-900 text-sm font-semibold transition">
-              Şablonu Kopyala
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="bg-charcoal-950 text-wood-200 pt-14 pb-8 border-t border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
-        <div>
-          <div class="font-serif text-2xl font-bold text-white">BİRLİK MOBİLYA</div>
-          <p class="text-sm text-wood-200/75 mt-3 leading-relaxed">
-            Ücretsiz keşif, 3D mimari tasarım, 1. sınıf malzeme ve uzman usta kadromuzla yaşam ve çalışma alanlarınızı baştan sona yeniliyoruz.
-          </p>
-        </div>
-        <div>
-          <div class="text-xs font-bold uppercase tracking-wider text-wood-400 mb-3">Hızlı Menü</div>
-          <ul class="space-y-2 text-sm">
-            <li><a href="#anasayfa" class="hover:text-white transition">Anasayfa</a></li>
-            <li><a href="#hizmetlerimiz" class="hover:text-white transition">Hizmetlerimiz</a></li>
-            <li><a href="#referanslarimiz" class="hover:text-white transition">Referanslarımız</a></li>
-            <li><a href="#hakkimizda" class="hover:text-white transition">Hakkımızda</a></li>
-          </ul>
-        </div>
-        <div>
-          <div class="text-xs font-bold uppercase tracking-wider text-wood-400 mb-3">Uzmanlık Alanlarımız</div>
-          <p class="text-xs text-wood-200/75 leading-relaxed">
-            Mutfak Tadilatı • Banyo Tadilatı • Lavabo Dolabı • TV Ünitesi • Kahve Köşesi • Antre Dizayn • Yatak Odası Dizayn • Anahtar Teslim Daire • Modern Ofis Tasarımı
-          </p>
-        </div>
-      </div>
-      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-wood-200/60 gap-2">
-        <span>© 2026 Birlik Mobilya. Tüm hakları saklıdır.</span>
-        <span>WhatsApp: +90 535 847 93 92 • Ücretsiz Keşif & 3D Çizim</span>
-      </div>
-    </div>
-  </footer>
-
-  <!-- PROJE DETAY & FOTOĞRAF GALERİ MODALI -->
-  <div id="projectModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl border border-wood-200 max-h-[92vh] flex flex-col">
-      <div class="flex items-center justify-between px-6 py-4 bg-charcoal-900 text-white">
-        <div>
-          <span id="modalCategory" class="text-[11px] uppercase tracking-widest text-wood-400 font-semibold block"></span>
-          <h3 id="modalTitle" class="font-serif text-2xl font-bold"></h3>
-        </div>
-        <button onclick="closeProjectModal()" class="p-2 rounded-lg hover:bg-white/10 text-wood-200 hover:text-white transition" aria-label="Kapat">
-          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
-      </div>
-
-      <div class="p-6 overflow-y-auto space-y-5">
-        <div class="rounded-xl overflow-hidden bg-charcoal-950 aspect-video">
-          <img id="modalMainImage" src="" alt="Proje Detay Görseli" class="w-full h-full object-cover" />
-        </div>
-
-        <!-- KÜÇÜK FOTOĞRAF SEÇİCİ -->
-        <div id="modalThumbnails" class="grid grid-cols-3 sm:grid-cols-4 gap-3"></div>
-
-        <div class="bg-wood-50 rounded-xl p-4 border border-wood-200">
-          <p id="modalDescription" class="text-sm text-charcoal-900 leading-relaxed"></p>
-          <div id="modalSpecs" class="mt-3 flex flex-wrap gap-2"></div>
-        </div>
-      </div>
-
-      <div class="px-6 py-4 bg-wood-50 border-t border-wood-200 flex flex-wrap items-center justify-between gap-3">
-        <span class="text-xs text-charcoal-800/75">Bu projeye benzer bir çalışma mı planlıyorsunuz?</span>
-        <button id="modalQuoteBtn" class="bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition">
-          Bu Hizmet İçin WhatsApp Teklifi Al &rarr;
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const BIRLIK_WHATSAPP_PHONE = "905358479392";
-
-    const servicesData = [
-      {
-        id: "mutfak",
-        title: "Mutfak Tadilatı",
-        badge: "Tamamlanmış Proje",
-        shortDesc: "Özel ölçü mutfak dolapları, tezgah, tezgah arası fayans ve tesisat yenileme dahil komple mutfak dönüşümü.",
-        specs: ["Özel Ölçü Mutfak", "Tezgah & Fayans", "Su & Elektrik Tesisatı Dahil"],
-        images: [
-          "gorseller/mutfak-1.jpg",
-          "gorseller/mutfak-2.jpg",
-          "gorseller/mutfak-3.jpg",
-          "gorseller/mutfak-4.jpg",
-          "gorseller/mutfak-5.jpg",
-          "gorseller/mutfak-6.jpg",
-          "gorseller/mutfak-7.jpg",
-          "gorseller/mutfak-8.jpg"
-        ]
-      },
-      {
-        id: "banyo",
-        title: "Banyo Tadilatı",
-        badge: "Tamamlanmış Proje",
-        shortDesc: "Modern banyo düzenlemeleri, fayans ve tesisat işçilikleri ile uyumlu ıslak hacim yenilemeleri.",
-        specs: ["Fayans & Tesisat Ekibi", "Neme Dayanıklı Malzeme", "Titiz Montaj"],
-        images: [
-          "gorseller/lavabo-dolabi-1.jpg",
-          "gorseller/lavabo-dolabi-2.jpg",
-          "gorseller/lavabo-dolabi-3.jpg"
-        ]
-      },
-      {
-        id: "lavabo",
-        title: "Lavabo Dolabı",
-        badge: "Tamamlanmış Proje",
-        shortDesc: "Özel ölçü lavabo dolabı tasarımları, dayanıklı gövde ve düzenli çekmece/kapak sistemleri.",
-        specs: ["Özel Ölçü Lavabo Ünitesi", "Dayanıklı Gövde", "Frenli Mekanizmalar"],
-        images: [
-          "gorseller/lavabo-dolabi-1.jpg",
-          "gorseller/lavabo-dolabi-2.jpg",
-          "gorseller/lavabo-dolabi-3.jpg"
-        ]
-      },
-      {
-        id: "tv",
-        title: "TV Ünitesi",
-        badge: "Tamamlanmış Proje",
-        shortDesc: "Salon ve oturma alanlarına özel tasarlanan, düzenli ve modern TV ünitesi çözümleri.",
-        specs: ["Özel Ölçü Tasarım", "Düzenli Kablo & Depolama", "Modern Görünüm"],
-        images: [
-          "gorseller/tv-unitesi-1.jpg",
-          "gorseller/tv-unitesi-2.jpg",
-          "gorseller/tv-unitesi-3.jpg"
-        ]
-      },
-      {
-        id: "kahve",
-        title: "Kahve Köşesi",
-        badge: "Tamamlanmış Proje",
-        shortDesc: "Mutfak veya yaşam alanlarına özel ölçü kahve köşesi uygulamaları ve şık raf/dolap detayları.",
-        specs: ["Özel Ölçü Köşe", "Şık & Fonksiyonel", "1. Sınıf Malzeme"],
-        images: [
-          "gorseller/kahve-kosesi-1.jpg",
-          "gorseller/kahve-kosesi-2.jpg",
-          "gorseller/kahve-kosesi-3.jpg",
-          "gorseller/kahve-kosesi-4.jpg",
-          "gorseller/kahve-kosesi-5.jpg"
-        ]
-      },
-      {
-        id: "antre",
-        title: "Antre Dizayn",
-        badge: "Tamamlanmış Proje",
-        shortDesc: "Giriş alanlarınızı düzenli ve kullanışlı hale getiren özel üretim vestiyer ve antre tasarımları.",
-        specs: ["Özel Ölçü Vestiyer", "Yüksek Depolama", "Temiz Montaj"],
-        images: [
-          "gorseller/vestiyer-1.jpg"
-        ]
-      },
-      {
-        id: "yatak",
-        title: "Yatak Odası Dizayn",
-        badge: "Tamamlanmış Proje",
-        shortDesc: "İhtiyaca göre iç bölmelendirilmiş, uzun ömürlü ve şık gardırop ve yatak odası mobilyaları.",
-        specs: ["Özel Ölçü Gardırop", "İç Düzen Çözümleri", "Dayanıklı Kapak & Gövde"],
-        images: [
-          "gorseller/gardrop-1.jpg",
-          "gorseller/gardrop-2.jpg",
-          "gorseller/gardrop-3.jpg",
-          "gorseller/gardrop-4.jpg",
-          "gorseller/gardrop-5.jpg",
-          "gorseller/gardrop-6.jpg",
-          "gorseller/gardrop-7.jpg",
-          "gorseller/gardrop-8.jpg"
-        ]
-      },
-      {
-        id: "anahtar",
-        title: "Anahtar Teslim Daire",
-        badge: "Tamamlanmış Proje",
-        shortDesc: "Tüm mobilya, tadilat ve tesisat süreçlerinin tek merkezden planlanıp teslim edildiği anahtar teslim daire uygulamaları.",
-        specs: ["Tek Elden Proje Yönetimi", "Uzman Usta Kadrosu", "Sözleşmeli Teslim Tarihi"],
-        images: [
-          "gorseller/anahtar-teslim-1.jpg",
-          "gorseller/mutfak-3.jpg",
-          "gorseller/gardrop-1.jpg"
-        ]
-      },
-      {
-        id: "ofis",
-        title: "Modern Ofis Tasarımı",
-        badge: "Tamamlanmış Proje",
-        shortDesc: "Çalışma ve yaşam alanlarına özel hazırlanan, düzenli ve işlevsel özel tasarım üniteler.",
-        specs: ["Özel Tasarım Üniteler", "Ergonomik Kullanım", "Uzun Ömürlü Malzeme"],
-        images: [
-          "gorseller/tv-unitesi-2.jpg",
-          "gorseller/tv-unitesi-3.jpg",
-          "gorseller/kahve-kosesi-4.jpg",
-          "gorseller/kahve-kosesi-5.jpg"
-        ]
-      }
-    ];
-
-    const referencesData = [
-      {
-        title: "Modern Mutfak Yenileme & Özel Dolap Uygulaması",
-        category: "Mutfak Tadilatı",
-        location: "Tamamlanan Proje • 3D Çizimden Uygulamaya",
-        description: "Mutfak alanı mevcut ölçülerle yeniden projelendirilerek 1. sınıf malzemeler, tezgah, fayans ve tesisat işçilikleriyle birlikte eksiksiz teslim edildi.",
-        specs: ["Özel Ölçü Mutfak", "Tezgah & Fayans", "Uzman Ekip Montajı"],
-        images: [
-          "gorseller/mutfak-6.jpg",
-          "gorseller/mutfak-7.jpg",
-          "gorseller/mutfak-8.jpg"
-        ]
-      },
-      {
-        title: "Anahtar Teslim Daire İç Mimari & Mobilya Uygulaması",
-        category: "Anahtar Teslim Daire",
-        location: "Tamamlanan Proje • Komple Yenileme",
-        description: "Mutfak, sabit mobilyalar ve yaşam alanları tek elden planlanıp üretilerek söz verilen teslim sürecinde anahtar teslim olarak tamamlandı.",
-        specs: ["Anahtar Teslim Süreç", "Özel Üretim Mobilya", "Zamanında Teslim"],
-        images: [
-          "gorseller/mutfak-3.jpg",
-          "gorseller/anahtar-teslim-1.jpg",
-          "gorseller/gardrop-1.jpg"
-        ]
-      },
-      {
-        title: "Banyo ve Özel Tasarım Lavabo Dolabı Uygulaması",
-        category: "Banyo Tadilatı & Lavabo Dolabı",
-        location: "Tamamlanan Proje • Islak Hacim Uygulaması",
-        description: "Neme dayanıklı malzeme seçimi ve titiz işçilikle özel ölçü lavabo dolabı ve banyo düzenlemesi gerçekleştirildi.",
-        specs: ["Özel Lavabo Dolabı", "Dayanıklı Malzeme", "Temiz Montaj"],
-        images: [
-          "gorseller/lavabo-dolabi-1.jpg",
-          "gorseller/lavabo-dolabi-2.jpg",
-          "gorseller/lavabo-dolabi-3.jpg"
-        ]
-      },
-      {
-        title: "TV Ünitesi, Kahve Köşesi & Özel Alan Tasarımı",
-        category: "Modern Ofis Tasarımı",
-        location: "Tamamlanan Proje • Özel Üretim",
-        description: "Yaşam ve çalışma alanlarına özel hazırlanan TV ünitesi ve kahve köşesi detaylarıyla estetik ve kullanışlı bir yerleşim sağlandı.",
-        specs: ["TV Ünitesi & Kahve Köşesi", "Özel Ölçü Tasarım", "Yüksek Müşteri Memnuniyeti"],
-        images: [
-          "gorseller/tv-unitesi-2.jpg",
-          "gorseller/tv-unitesi-3.jpg",
-          "gorseller/kahve-kosesi-4.jpg",
-          "gorseller/kahve-kosesi-5.jpg"
-        ]
-      }
-    ];
-
-    function renderServices(filter = "all") {
-      const grid = document.getElementById("servicesGrid");
-      const filtered = filter === "all" ? servicesData : servicesData.filter(s => s.id === filter);
-
-      grid.innerHTML = filtered.map(service => `
-        <article class="bg-white rounded-2xl overflow-hidden border border-wood-200/80 shadow-sm hover:shadow-xl transition flex flex-col group">
-          <div class="relative h-60 overflow-hidden bg-charcoal-900 cursor-pointer" onclick='openProjectModal(${JSON.stringify(service).replace(/'/g, "&apos;")})'>
-            <img src="${service.images[0]}" alt="${service.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent"></div>
-            <span class="absolute top-3.5 left-3.5 bg-charcoal-900/90 backdrop-blur-sm text-wood-300 text-[11px] font-semibold px-3 py-1 rounded-full border border-white/10">
-              ${service.badge} (${service.images.length} Fotoğraf)
-            </span>
-            <span class="absolute bottom-3.5 right-3.5 bg-white/95 text-charcoal-900 text-xs font-bold px-3 py-1.5 rounded-lg shadow">
-              Projeyi İncele &rarr;
-            </span>
-          </div>
-          <div class="p-6 flex-1 flex flex-col justify-between">
-            <div>
-              <h3 class="font-serif text-2xl font-bold text-charcoal-900">${service.title}</h3>
-              <p class="mt-2 text-sm text-charcoal-800/80 leading-relaxed">${service.shortDesc}</p>
-            </div>
-            <div class="mt-5 pt-4 border-t border-wood-100 flex items-center justify-between gap-2">
-              <button onclick='openProjectModal(${JSON.stringify(service).replace(/'/g, "&apos;")})' class="text-xs font-bold text-wood-700 hover:text-charcoal-900 transition">
-                Tamamlanan Görseller
-              </button>
-              <a href="#whatsapp-teklif" onclick="preselectWhatsAppService('${service.title}')" class="text-xs font-bold text-emerald-700 hover:text-emerald-600 transition">
-                Teklif Al &rarr;
-              </a>
-            </div>
-          </div>
-        </article>
-      `).join("");
-    }
-
-    function selectServiceFilter(filter) {
-      document.querySelectorAll(".service-tab").forEach(btn => {
-        if (btn.dataset.filter === filter) {
-          btn.classList.remove("bg-white", "text-charcoal-800", "border", "border-wood-200");
-          btn.classList.add("bg-charcoal-900", "text-white");
-        } else {
-          btn.classList.add("bg-white", "text-charcoal-800", "border", "border-wood-200");
-          btn.classList.remove("bg-charcoal-900", "text-white");
-        }
-      });
-      renderServices(filter);
-    }
-
-    function renderReferences() {
-      const grid = document.getElementById("referencesGrid");
-      grid.innerHTML = referencesData.map((ref) => `
-        <article class="bg-charcoal-800/80 rounded-2xl overflow-hidden border border-white/10 hover:border-wood-400/50 transition flex flex-col">
-          <div class="grid grid-cols-12 gap-1.5 p-2 bg-charcoal-950 cursor-pointer" onclick='openProjectModal(${JSON.stringify({
-            title: ref.title,
-            badge: ref.category,
-            shortDesc: ref.description,
-            specs: ref.specs,
-            images: ref.images
-          }).replace(/'/g, "&apos;")})'>
-            <div class="col-span-8 h-64 overflow-hidden rounded-xl">
-              <img src="${ref.images[0]}" alt="${ref.title}" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
-            </div>
-            <div class="col-span-4 flex flex-col gap-1.5 h-64">
-              <div class="h-1/2 overflow-hidden rounded-xl">
-                <img src="${ref.images[1] || ref.images[0]}" alt="${ref.title} Detay 1" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
-              </div>
-              <div class="h-1/2 overflow-hidden rounded-xl relative">
-                <img src="${ref.images[2] || ref.images[0]}" alt="${ref.title} Detay 2" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
-                <div class="absolute inset-0 bg-black/55 flex items-center justify-center text-xs font-bold text-white">
-                  +${ref.images.length} Detay Fotoğraf
+    <!-- Üst Kısım: Minimalist Logo + Başlık -->
+    <header>
+        <div class="top-bar">
+            <a href="#anasayfa" class="brand">
+                <!-- Minimalist SVG Logo: Kum Saati ve Zaman Çizgisi -->
+                <svg width="44" height="44" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="24" cy="24" r="22" stroke="#fbbf24" stroke-width="2"/>
+                    <path d="M16 13H32M16 35H32" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M18 13C18 19 24 21 24 24C24 27 18 29 18 35" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M30 13C30 19 24 21 24 24C24 27 30 29 30 35" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+                    <circle cx="24" cy="31" r="1.5" fill="#fbbf24"/>
+                </svg>
+                <div class="brand-text">
+                    <h1>ZAMANIN TANIĞI</h1>
+                    <span>Tarihin Sessiz İzleri Yeniden Konuşuyor</span>
                 </div>
-              </div>
+            </a>
+
+            <button class="menu-toggle" onclick="toggleMenu()">☰ Menü</button>
+        </div>
+
+        <!-- İstediğin Tüm Sekmeler -->
+        <nav>
+            <div class="nav-container">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#anasayfa" class="active">Anasayfa</a></li>
+                    <li><a href="#cumhuriyet-tarihi">Cumhuriyet Tarihi</a></li>
+                    <li><a href="#osmanli-tarihi">Osmanlı Tarihi</a></li>
+                    <li><a href="#balkan-tarihi">Balkan Tarihi</a></li>
+                    <li><a href="#kultur-medeniyet">Kültür ve Medeniyet</a></li>
+                    <li><a href="#tarihi-sahsiyetler">Tarihi Şahsiyetler</a></li>
+                    <li><a href="#gezi-rotasi">Gezi Rotası</a></li>
+                    <li><a href="#youtube" class="yt-link">▶ YouTube</a></li>
+                    <li><a href="#hakkimizda">Hakkımızda</a></li>
+                    <li><a href="#iletisim">İletişim</a></li>
+                </ul>
             </div>
-          </div>
+        </nav>
+    </header>
 
-          <div class="p-6 flex-1 flex flex-col justify-between">
-            <div>
-              <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-wood-400 font-semibold">
-                <span>${ref.category}</span>
-                <span>${ref.location}</span>
-              </div>
-              <h3 class="font-serif text-2xl font-bold text-white mt-2">${ref.title}</h3>
-              <p class="mt-2.5 text-sm text-wood-200/80 leading-relaxed">${ref.description}</p>
-            </div>
+    <!-- Giriş Vitrini -->
+    <section class="hero" id="anasayfa">
+        <h2>Geçmişin İzinde, Bugünün Penceresinden</h2>
+        <p>Belgeler, unutulmuş yerel hikayeler, Balkanlar'dan Anadolu'ya uzanan kültürel miras ve tarih sahnesine yön veren şahsiyetlerle zamanın ruhunu keşfedin.</p>
+        <a href="#son-yazilar" class="btn-primary">İçerikleri Keşfet</a>
+    </section>
 
-            <div class="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
-              <div class="flex flex-wrap gap-1.5">
-                ${ref.specs.map(s => `<span class="text-[11px] bg-white/5 border border-white/10 text-wood-200 px-2.5 py-1 rounded-md">${s}</span>`).join("")}
-              </div>
-              <button onclick='openProjectModal(${JSON.stringify({
-                title: ref.title,
-                badge: ref.category,
-                shortDesc: ref.description,
-                specs: ref.specs,
-                images: ref.images
-              }).replace(/'/g, "&apos;")})' class="text-xs font-bold text-wood-400 hover:text-white transition">
-                Fotoğrafları Büyüt &rarr;
-              </button>
-            </div>
-          </div>
-        </article>
-      `).join("");
-    }
+    <!-- Örnek İçerik Kartları -->
+    <main class="container" id="son-yazilar">
+        <h2 class="section-title">Öne Çıkan Başlıklar ve Rotalar</h2>
+        <div class="grid">
+            <article class="card">
+                <span class="card-tag">Balkan Tarihi</span>
+                <h3>Rumeli'den Anadolu'ya Göç Yolları ve Hafıza</h3>
+                <p>Balkan coğrafyasındaki tarihi izler, ortak kültür mirası ve nesilden nesile aktarılan göç hikayelerinin tarihsel arka planı.</p>
+                <a href="#">Yazıyı Oku →</a>
+            </article>
 
-    function openProjectModal(project) {
-      document.getElementById("modalCategory").textContent = project.badge || "Tamamlanan Proje";
-      document.getElementById("modalTitle").textContent = project.title;
-      document.getElementById("modalDescription").textContent = project.shortDesc;
+            <article class="card">
+                <span class="card-tag">Cumhuriyet Tarihi</span>
+                <h3>Milli Mücadele'nin Yerel Kahramanları</h3>
+                <p>Büyük zaferlerin arkasında kalan kasaba ve köylerdeki sessiz kahramanların arşiv belgelerine yansıyan hikayeleri.</p>
+                <a href="#">Yazıyı Oku →</a>
+            </article>
 
-      const mainImg = document.getElementById("modalMainImage");
-      mainImg.src = project.images[0];
+            <article class="card">
+                <span class="card-tag">Gezi Rotası</span>
+                <h3>Tarihin İzinde Adım Adım Kültür Rotaları</h3>
+                <p>Açık hava müzeleri, tarihi hanlar, antik kentler ve az bilinen yerel durakları kapsayan detaylı gezi rehberleri.</p>
+                <a href="#">Rotayı İncele →</a>
+            </article>
+        </div>
+    </main>
 
-      const thumbs = document.getElementById("modalThumbnails");
-      thumbs.innerHTML = project.images.map((imgUrl, i) => `
-        <button onclick="document.getElementById('modalMainImage').src='${imgUrl}'" class="h-20 rounded-lg overflow-hidden border-2 border-transparent hover:border-wood-500 focus:border-wood-600 transition">
-          <img src="${imgUrl}" alt="Proje Küçük Görsel ${i + 1}" class="w-full h-full object-cover" />
-        </button>
-      `).join("");
+    <!-- Alt Bilgi -->
+    <footer>
+        <p>© 2026 Zamanın Tanığı - Tüm Hakları Saklıdır.</p>
+    </footer>
 
-      const specsBox = document.getElementById("modalSpecs");
-      specsBox.innerHTML = (project.specs || []).map(sp => `
-        <span class="text-xs font-semibold bg-white border border-wood-200 text-charcoal-900 px-3 py-1 rounded-full">✓ ${sp}</span>
-      `).join("");
-
-      document.getElementById("modalQuoteBtn").onclick = function () {
-        closeProjectModal();
-        preselectWhatsAppService(project.title);
-        document.getElementById("whatsapp-teklif").scrollIntoView({ behavior: "smooth" });
-      };
-
-      document.getElementById("projectModal").classList.remove("hidden");
-    }
-
-    function closeProjectModal() {
-      document.getElementById("projectModal").classList.add("hidden");
-    }
-
-    function preselectWhatsAppService(serviceName) {
-      const select = document.getElementById("waService");
-      for (let i = 0; i < select.options.length; i++) {
-        if (serviceName.toLowerCase().includes(select.options[i].value.toLowerCase())) {
-          select.selectedIndex = i;
-          break;
+    <!-- Mobil Menü Açma/Kapama Kodu -->
+    <script>
+        function toggleMenu() {
+            const nav = document.getElementById('navLinks');
+            nav.classList.toggle('show');
         }
-      }
-      updateWhatsAppPreview();
-    }
+    </script>
 
-    function buildWhatsAppMessage() {
-      const name = document.getElementById("waName").value.trim() || "Belirtilmedi";
-      const location = document.getElementById("waLocation").value.trim() || "Belirtilmedi";
-      const service = document.getElementById("waService").value;
-      const note = document.getElementById("waNote").value.trim();
-
-      let msg = `Merhaba Birlik Mobilya,\nWeb siteniz üzerinden ücretsiz keşif ve fiyat teklifi almak istiyorum.\n\n`;
-      msg += `• Ad Soyad: ${name}\n`;
-      msg += `• İlçe / Bölge: ${location}\n`;
-      msg += `• Hizmet Türü: ${service}\n`;
-      if (note) {
-        msg += `• Proje Notu: ${note}\n`;
-      }
-      msg += `\nUygun olduğunuzda keşif ve 3D tasarım süreci için dönüş yapmanızı rica ederim.`;
-      return msg;
-    }
-
-    function updateWhatsAppPreview() {
-      document.getElementById("waPreviewBox").textContent = buildWhatsAppMessage();
-    }
-
-    function sendWhatsAppQuote() {
-      const text = encodeURIComponent(buildWhatsAppMessage());
-      window.open(`https://wa.me/${BIRLIK_WHATSAPP_PHONE}?text=${text}`, "_blank");
-    }
-
-    function copyWhatsAppTemplate() {
-      navigator.clipboard.writeText(buildWhatsAppMessage());
-      alert("Teklif şablonu kopyalandı! WhatsApp sohbetine yapıştırabilirsiniz.");
-    }
-
-    // Mobil Menü Kontrolü
-    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
-    const mobileMenu = document.getElementById("mobileMenu");
-    mobileMenuBtn.addEventListener("click", () => {
-      mobileMenu.classList.toggle("hidden");
-    });
-    function closeMobileMenu() {
-      mobileMenu.classList.add("hidden");
-    }
-
-    // Modal dışına tıklayınca kapatma
-    document.getElementById("projectModal").addEventListener("click", (e) => {
-      if (e.target.id === "projectModal") closeProjectModal();
-    });
-
-    // İlk Yükleme
-    renderServices("all");
-    renderReferences();
-    updateWhatsAppPreview();
-  </script>
 </body>
 </html>
